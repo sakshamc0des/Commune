@@ -35,6 +35,9 @@ process.env.JWT_SECRET = validateJwtSecret(process.env.JWT_SECRET);
 
 const app = express();
 const useQaHttp = process.env.QA_HTTP === 'true';
+const useHttps = !useQaHttp
+  && process.env.NODE_ENV !== 'production'
+  && process.env.RENDER !== 'true';
 if (useQaHttp && process.env.NODE_ENV !== 'qa') {
   throw new Error('QA_HTTP can only be enabled when NODE_ENV=qa');
 }
@@ -109,7 +112,7 @@ app.use((err, req, res, next) => {
 
 // Updated certificate paths
 let sslOptions = {};
-if (!useQaHttp) {
+if (useHttps) {
   const keyPath = path.join(__dirname, 'server.key');
   const certPath = path.join(__dirname, 'server.cert');
   console.log(`Reading SSL key from: ${keyPath}`);
@@ -126,9 +129,9 @@ if (!useQaHttp) {
   }
 }
 
-const server = useQaHttp
-  ? http.createServer(app)
-  : https.createServer(sslOptions, app);
+const server = useHttps
+  ? https.createServer(sslOptions, app)
+  : http.createServer(app);
 const io = new Server(server, {
   cors: {
     origin: (origin, callback) => {
@@ -139,7 +142,7 @@ const io = new Server(server, {
     credentials: true,
   },
   transports: ['websocket', 'polling'],
-  secure: !useQaHttp,
+  secure: useHttps,
   allowEIO3: true
 });
 attachSocketServer(io);
@@ -147,7 +150,7 @@ attachSocketServer(io);
 const PORT = process.env.PORT || 4001;
 const HOST = useQaHttp ? '127.0.0.1' : undefined;
 server.listen(PORT, HOST, () => {
-  const protocol = useQaHttp ? 'http' : 'https';
-  const host = useQaHttp ? HOST : 'localhost';
+  const protocol = useHttps ? 'https' : 'http';
+  const host = HOST || '0.0.0.0';
   console.log(`Server is running on ${protocol}://${host}:${PORT}`);
 });
