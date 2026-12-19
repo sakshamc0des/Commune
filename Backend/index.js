@@ -43,6 +43,7 @@ if (useQaHttp && process.env.NODE_ENV !== 'qa') {
 }
 
 const allowedOrigins = [
+    'https://frontend-tau-nine-57.vercel.app',
     'http://localhost:5173',
     'http://localhost:5174',
     'https://localhost:5173',
@@ -57,6 +58,11 @@ const allowedOrigins = [
     'wss://localhost:5173',
     'wss://localhost:4001'
 ];
+const configuredFrontendOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+allowedOrigins.push(...configuredFrontendOrigins);
 const isAllowedOrigin = (origin) => useQaHttp
   ? /^http:\/\/(localhost|127\.0\.0\.1):517[5-9]$/.test(origin)
   : allowedOrigins.includes(origin);
