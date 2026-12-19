@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 import { axiosInstance } from "../axios";
 import { useAuth } from "../context/AuthProvider";
+import Avatar from "./Avatar";
 
 const ProfileHeader = ({ userData, onSave, isOwnProfile, isSaving }) => {
   const [isEditing, setIsEditing] = useState(false);
@@ -182,11 +183,11 @@ const ProfileHeader = ({ userData, onSave, isOwnProfile, isSaving }) => {
             <div className="relative shrink-0">
               <div className="grid h-24 w-24 place-items-center overflow-hidden rounded-3xl border-4 border-[var(--surface)] bg-[var(--soft)] text-2xl font-bold text-[#2457ff] sm:h-28 sm:w-28">
                 <span aria-hidden="true">{displayName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>
-                <img
+                <Avatar
                   className="absolute inset-0 h-full w-full rounded-3xl border-4 border-[var(--surface)] object-cover"
-                  src={editedData.profilePicture || userData.profilePicture || "/avatar.png"}
+                  src={editedData.profilePicture || userData.profilePicture}
+                  user={userData}
                   alt={displayName}
-                  onError={(event) => { event.currentTarget.hidden = true; }}
                 />
               </div>
               {isEditing && (

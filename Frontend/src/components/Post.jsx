@@ -6,6 +6,7 @@ import { Loader, MessageCircle, Send, Share2, ThumbsUp, Trash2 } from "lucide-re
 import { formatDistanceToNow } from "date-fns";
 import toast from "react-hot-toast";
 import PostAction from "./PostAction";
+import Avatar from "./Avatar";
 
 const Post = ({ post }) => {
 	const { postId } = useParams();
@@ -105,8 +106,9 @@ const Post = ({ post }) => {
 				<div className='flex items-center justify-between mb-4'>
 					<div className='flex items-center'>
 						<Link to={`/profile/${post?.author?.username}`}>
-							<img
-								src={post.author.profilePicture || "/avatar.png"}
+							<Avatar
+								src={post.author.profilePicture}
+								user={post.author}
 								alt={post.author.name}
 								className='size-10 rounded-full mr-3'
 							/>
@@ -152,8 +154,9 @@ const Post = ({ post }) => {
 					<div className='mb-4 max-h-60 overflow-y-auto'>
 						{comments.map((comment, index) => (
 							<div key={comment._id || index} className='mb-2 bg-base-100 p-2 rounded flex items-start'>
-								<img
-									src={comment.user.profilePicture || "/avatar.png"}
+								<Avatar
+									src={comment.user.profilePicture}
+									user={comment.user}
 									alt={comment.user.name}
 									className='w-8 h-8 rounded-full mr-2 flex-shrink-0'
 								/>

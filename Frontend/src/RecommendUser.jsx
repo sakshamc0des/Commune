@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios'; // Direct import of axios
 import toast from 'react-hot-toast';
 import { Check, Clock, UserCheck, UserPlus, X } from 'lucide-react';
+import Avatar from './components/Avatar';
 
 const RecommendedUser = ({ user }) => {
   const queryClient = useQueryClient();
@@ -117,8 +118,9 @@ const RecommendedUser = ({ user }) => {
   return (
     <div className='flex items-center justify-between mb-4'>
       <a href={`/profile/${user.username}`} className='flex items-center flex-grow'>
-        <img
-          src={user.profilePicture || "/avatar.png"}
+        <Avatar
+          src={user.profilePicture}
+          user={user}
           alt={user.fullName}
           className='w-12 h-12 rounded-full mr-3'
         />

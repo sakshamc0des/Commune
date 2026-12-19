@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { UserCheck } from 'lucide-react';
+import Avatar from './Avatar';
 
 function UserCard({ user }) {
   const username = user.username || user.userName;
@@ -9,12 +10,12 @@ function UserCard({ user }) {
     <article className="app-card-raised flex flex-col items-center rounded-2xl p-5 text-center transition hover:-translate-y-0.5 hover:shadow-md">
       {username ? (
         <Link to={`/profile/${username}`} className="flex flex-col items-center">
-          <img src={user.profilePicture || '/avatar.png'} alt={name} className="mb-3 h-16 w-16 rounded-full object-cover" />
+          <Avatar src={user.profilePicture} user={user} alt={name} className="mb-3 h-16 w-16 rounded-full object-cover" />
           <h3 className="font-bold">{name}</h3>
         </Link>
       ) : (
         <>
-          <img src={user.profilePicture || '/avatar.png'} alt={name} className="mb-3 h-16 w-16 rounded-full object-cover" />
+          <Avatar src={user.profilePicture} user={user} alt={name} className="mb-3 h-16 w-16 rounded-full object-cover" />
           <h3 className="font-bold">{name}</h3>
         </>
       )}

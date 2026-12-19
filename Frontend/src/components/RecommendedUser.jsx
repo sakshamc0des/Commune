@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import { Check, Clock, UserCheck, UserPlus, X } from 'lucide-react';
 import { axiosInstance } from '../axios';
+import Avatar from './Avatar';
 
 const RecommendedUser = ({ user }) => {
   const queryClient = useQueryClient();
@@ -51,8 +52,9 @@ const RecommendedUser = ({ user }) => {
   return (
     <article className="app-card-raised flex items-center justify-between gap-3 rounded-2xl p-3 transition hover:shadow-sm sm:p-4">
       <Link to={username ? `/profile/${username}` : '/network'} className="flex min-w-0 flex-1 items-center">
-        <img
-          src={user.profilePicture || '/avatar.png'}
+        <Avatar
+          src={user.profilePicture}
+          user={user}
           alt={fullName}
           className="mr-3 h-12 w-12 shrink-0 rounded-full object-cover"
         />

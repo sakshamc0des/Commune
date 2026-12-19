@@ -52,6 +52,7 @@ const ChatContainer = () => {
                 mine={mine}
                 user={mine ? 'You' : selectedUser.fullName}
                 avatar={mine ? authUser?.profilePicture : selectedUser.profilePicture}
+                avatarIdentity={mine ? authUser : selectedUser}
                 message={message.text}
                 image={message.image}
                 time={message.createdAt}

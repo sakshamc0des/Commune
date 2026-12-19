@@ -4,6 +4,7 @@ import { toast } from "react-hot-toast";
 import { ExternalLink, Eye, MessageSquare, ThumbsUp, Trash2, UserPlus } from "lucide-react";
 import { Link } from "react-router-dom";
 import Profile from "../components/Profile";
+import Avatar from "./Avatar";
 import { formatDistanceToNow } from "date-fns";
 
 const NotificationsPage = () => {
@@ -117,8 +118,9 @@ const NotificationsPage = () => {
                   <div className="flex items-start justify-between">
                     <div className="flex items-center space-x-4">
                       <Link to={`/profile/${notification.relatedUser.username}`}>
-                        <img
-                          src={notification.relatedUser.profilePicture || "/avatar.png"}
+                        <Avatar
+                          src={notification.relatedUser.profilePicture}
+                          user={notification.relatedUser}
                           alt={notification.relatedUser.name}
                           className="w-12 h-12 rounded-full object-cover"
                         />

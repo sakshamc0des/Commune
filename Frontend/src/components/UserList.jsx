@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import useChatStore from "../store/useChatStore";
 import SidebarSkeleton from "./skeletons/SidebarSkeleton";
 import { Users } from "lucide-react";
+import Avatar from "./Avatar";
 
 const UserList = () => {
   const { getUsers, users = [], selectedUser, setSelectedUser, isUsersLoading, error } = useChatStore();
@@ -39,8 +40,9 @@ const UserList = () => {
               }`}
             >
               <div className="relative mx-auto shrink-0 md:mx-0">
-                <img
-                  src={user.profilePicture || "/avatar.png"}
+                <Avatar
+                  src={user.profilePicture}
+                  user={user}
                   alt=""
                   className="size-10 rounded-full object-cover"
                 />

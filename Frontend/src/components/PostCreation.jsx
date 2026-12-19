@@ -4,6 +4,7 @@ import { axiosInstance as axios } from "../axios.js";
 import { Image, Loader } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "../AuthProvider";
+import Avatar from "./Avatar";
 
 const PostCreation = () => {
 	const [content, setContent] = useState("");
@@ -74,7 +75,7 @@ const PostCreation = () => {
 	return (
 		<div className='bf-secondary rounded-lg shadow mb-4 p-4'>
 			<div className='flex space-x-3'>
-				<img src={authUser?.profilePicture || "/avatar.png"} alt={authUser?.name} className='size -12 rounded-full' />
+				<Avatar src={authUser?.profilePicture} user={authUser} alt={authUser?.name} className='size -12 rounded-full' />
 				<textarea
 					placeholder="What's on your mind?"
 					className='w-full p-3 rounded-lg bg-base-100 hover:bg-base-200 focus:bg-base-200 focus:outline-none resize-none transition-colors duration-200 min-h-[100px]'

@@ -4,6 +4,7 @@ import { Bell, Eye, MessageSquare, ThumbsUp, Trash2, UserPlus } from 'lucide-rea
 import { Link } from 'react-router-dom';
 import { formatDistanceToNow } from 'date-fns';
 import { axiosInstance } from './axios';
+import Avatar from './components/Avatar';
 
 const NotificationsPage = () => {
   const queryClient = useQueryClient();
@@ -96,10 +97,10 @@ const NotificationsPage = () => {
                   >
                     {username ? (
                       <Link to={`/profile/${username}`} className="shrink-0">
-                        <img src={actor.profilePicture || '/avatar.png'} alt={actorName} className="h-11 w-11 rounded-full object-cover sm:h-12 sm:w-12" />
+                        <Avatar src={actor.profilePicture} user={actor} alt={actorName} className="h-11 w-11 rounded-full object-cover sm:h-12 sm:w-12" />
                       </Link>
                     ) : (
-                      <img src={actor.profilePicture || '/avatar.png'} alt={actorName} className="h-11 w-11 shrink-0 rounded-full object-cover sm:h-12 sm:w-12" />
+                      <Avatar src={actor.profilePicture} user={actor} alt={actorName} className="h-11 w-11 shrink-0 rounded-full object-cover sm:h-12 sm:w-12" />
                     )}
                     <span className="app-soft app-muted mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full">
                       {notificationIcon(notification.type)}

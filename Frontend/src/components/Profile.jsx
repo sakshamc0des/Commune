@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Avatar from './Avatar';
 
 export default function Profile({ user }) {
   const username = user?.username || user?.userName;
@@ -11,8 +12,9 @@ export default function Profile({ user }) {
         style={{ backgroundImage: `url("${user?.bannerImg || '/banner.png'}")` }}
       />
       <div className="-mt-9 px-5 pb-5 text-center">
-        <img
-          src={user?.profilePicture || '/avatar.png'}
+        <Avatar
+          src={user?.profilePicture}
+          user={user}
           alt={fullName}
           className="mx-auto h-[72px] w-[72px] rounded-full border-4 border-[var(--surface)] object-cover"
         />

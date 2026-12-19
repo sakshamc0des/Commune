@@ -1,5 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import useChatStore from "../store/useChatStore";
+import Avatar from "./Avatar";
 
 const ChatHeader = () => {
   const { selectedUser, setSelectedUser } = useChatStore();
@@ -15,8 +16,9 @@ const ChatHeader = () => {
         >
           <ArrowLeft size={18} />
         </button>
-        <img
-          src={selectedUser.profilePicture || "/avatar.png"}
+        <Avatar
+          src={selectedUser.profilePicture}
+          user={selectedUser}
           alt=""
           className="size-10 shrink-0 rounded-full object-cover"
         />

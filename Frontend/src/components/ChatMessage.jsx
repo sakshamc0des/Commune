@@ -1,10 +1,12 @@
-const ChatMessage = ({ user, time, message, avatar, image, mine }) => {
+import Avatar from "./Avatar";
+
+const ChatMessage = ({ user, time, message, avatar, avatarIdentity, image, mine }) => {
   const formattedTime = time
     ? new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(time))
     : '';
   return (
     <div className={`flex items-end gap-2 ${mine ? 'justify-end' : 'justify-start'}`}>
-      {!mine && <img alt="" src={avatar || "/avatar.png"} className="size-8 rounded-full object-cover" />}
+      {!mine && <Avatar alt="" src={avatar} user={avatarIdentity} className="size-8 rounded-full object-cover" />}
       <div className={`max-w-[82%] sm:max-w-[70%] ${mine ? 'text-right' : 'text-left'}`}>
         <div className="app-muted mb-1 flex items-center gap-2 px-1 text-[11px]">
           {!mine && <span className="font-bold">{user}</span>}
@@ -19,7 +21,7 @@ const ChatMessage = ({ user, time, message, avatar, image, mine }) => {
           {message && <p className="whitespace-pre-wrap break-words">{message}</p>}
         </div>
       </div>
-      {mine && <img alt="" src={avatar || "/avatar.png"} className="size-8 rounded-full object-cover" />}
+      {mine && <Avatar alt="" src={avatar} user={avatarIdentity} className="size-8 rounded-full object-cover" />}
     </div>
   );
 };

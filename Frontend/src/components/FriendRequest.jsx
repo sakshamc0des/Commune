@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import { axiosInstance } from '../axios';
+import Avatar from './Avatar';
 
 const FriendRequest = ({ request }) => {
   const queryClient = useQueryClient();
@@ -37,10 +38,10 @@ const FriendRequest = ({ request }) => {
       <div className="flex min-w-0 items-center gap-3">
         {username ? (
           <Link to={`/profile/${username}`} className="shrink-0">
-            <img src={sender.profilePicture || '/avatar.png'} alt={name} className="h-12 w-12 rounded-full object-cover" />
+            <Avatar src={sender.profilePicture} user={sender} alt={name} className="h-12 w-12 rounded-full object-cover" />
           </Link>
         ) : (
-          <img src={sender.profilePicture || '/avatar.png'} alt={name} className="h-12 w-12 shrink-0 rounded-full object-cover" />
+          <Avatar src={sender.profilePicture} user={sender} alt={name} className="h-12 w-12 shrink-0 rounded-full object-cover" />
         )}
         <div className="min-w-0">
           {username ? (

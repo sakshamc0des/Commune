@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { MapPin, Search, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { axiosInstance } from "./axios";
+import Avatar from "./components/Avatar";
 
 export default function QaPeoplePage() {
   const [search, setSearch] = useState("");
@@ -71,11 +72,11 @@ export default function QaPeoplePage() {
                   <div className="flex items-center gap-3">
                     <div className="relative grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-[var(--soft)] font-bold text-[#2457ff]">
                       <span aria-hidden="true">{student.fullName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>
-                      <img
-                        src={student.profilePicture || "/avatar.png"}
+                      <Avatar
+                        src={student.profilePicture}
+                        user={student}
                         alt=""
                         className="absolute h-12 w-12 rounded-2xl object-cover"
-                        onError={(event) => { event.currentTarget.hidden = true; }}
                       />
                     </div>
                     <div className="min-w-0">
