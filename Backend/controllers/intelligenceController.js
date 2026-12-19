@@ -64,7 +64,13 @@ export const githubProofSummary = async (req, res) => {
     const languages = [...new Set(repos.flatMap(repo => repo.language ? [repo.language] : []))];
     const evidence = repos.slice(0,10).map(repo => ({ name: repo.name, url: repo.html_url, description: repo.description, language: repo.language, stars: repo.stargazers_count, forks: repo.forks_count, updatedAt: repo.updated_at }));
     res.json({ username, repositories: evidence, technologies: languages, disclaimer: 'Public GitHub metadata is evidence to review, not a complete engineering-quality score.' });
-  } catch (error) { res.status(502).json({ message: 'Could not retrieve public GitHub proof', details: error.message }); }
+  } catch (error) {
+    const notFound = error.message === 'GitHub returned 404';
+    res.status(notFound ? 404 : 502).json({
+      message: notFound ? 'GitHub username was not found' : 'Could not retrieve public GitHub proof',
+      details: error.message,
+    });
+  }
 };
 
 export const recruiterTalentSearch = async (req, res) => {
