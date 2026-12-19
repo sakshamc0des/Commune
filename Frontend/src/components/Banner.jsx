@@ -1,13 +1,43 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowRight, Sparkles, Users, BriefcaseBusiness, Building2, FolderKanban } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { ArrowUpRight, ArrowRight, BookOpen, Sparkles, Users, BriefcaseBusiness, Building2, FolderKanban, GraduationCap, MessageCircle, Rocket } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthProvider';
 import DemoShowcase from './DemoShowcase.jsx';
+
+const campusSteps = [
+  {
+    number: '01',
+    title: 'Find your people',
+    description: 'Meet students across skills, interests, and campuses. A great team can start with one good conversation.',
+    detail: 'People · Skills · Communities',
+    icon: Users,
+    color: 'bg-[#d4f64a]',
+  },
+  {
+    number: '02',
+    title: 'Make it together',
+    description: 'Bring a campus idea into a shared project, find teammates, and turn the next step into real progress.',
+    detail: 'Ideas · Teams · Projects',
+    icon: FolderKanban,
+    color: 'bg-[#c6d3ff]',
+  },
+  {
+    number: '03',
+    title: 'See what opens up',
+    description: 'Share what you have made and discover challenges, events, and opportunities connected to your interests.',
+    detail: 'Work · Opportunities · What’s next',
+    icon: Rocket,
+    color: 'bg-[#f3c9b3]',
+  },
+];
 
 export default function Banner() {
   const { authUser } = useAuth();
   const prefersReducedMotion = useReducedMotion();
+  const [activeStep, setActiveStep] = useState(0);
+  const currentStep = campusSteps[activeStep];
+  const StepIcon = currentStep.icon;
   return <main className="overflow-hidden bg-[#f4f1ea]">
     <section className="relative mx-auto min-h-[760px] max-w-[1380px] px-5 pb-16 pt-32 md:px-8 md:pt-36">
       <motion.div
@@ -113,37 +143,182 @@ export default function Banner() {
     <DemoShowcase />
 
     <section id="how-it-works" className="border-y border-black/10 bg-[#171915] text-[#f4f1ea]">
-      <div className="mx-auto grid max-w-[1380px] gap-10 px-5 py-20 md:px-8 lg:grid-cols-[.7fr_1.3fr]">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55 }}
-        >
-          <p className="text-xs font-black uppercase tracking-[.18em] text-[#d4f64a]">01 — The circle</p>
-          <h2 className="display-serif mt-5 text-5xl leading-[.92] md:text-7xl">Make campus<br/>feel smaller.</h2>
-        </motion.div>
-        <div className="grid gap-px overflow-hidden rounded-[24px] border border-white/10 bg-white/10 md:grid-cols-3">
-          {[['01','Discover','Find people with the skills, interests, and availability your idea needs.'],['02','Build','Turn a brief into a shared workspace, clear roles, and useful milestones.'],['03','Prove','Carry every project, contribution, and skill into a stronger profile.']].map(([n,title,copy], index)=> (
-            <motion.article
-              key={n}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.45, delay: index * 0.12 }}
-              className="bg-[#171915] p-7 min-h-[260px]"
-            >
-              <span className="text-xs text-white/45">{n}</span><h3 className="mt-16 text-xl font-bold">{title}</h3><p className="mt-3 leading-7 text-white/60">{copy}</p>
-            </motion.article>
-          ))}
+      <div className="mx-auto max-w-[1380px] px-5 py-20 md:px-8 md:py-24">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="text-xs font-black uppercase tracking-[.18em] text-[#d4f64a]">01 — The campus loop</p>
+            <h2 className="display-serif mt-4 max-w-2xl text-5xl leading-[.92] md:text-7xl">One hello can<br/>change the whole idea.</h2>
+          </div>
+          <p className="max-w-sm text-sm leading-6 text-white/55">Pick a step. See how a campus connection can turn into something bigger.</p>
+        </div>
+
+        <div className="grid gap-3 lg:grid-cols-[.78fr_1.22fr]">
+          <div className="grid gap-2" role="tablist" aria-label="How Commune works">
+            {campusSteps.map((step, index) => {
+              const isActive = index === activeStep;
+              return (
+                <button
+                  key={step.number}
+                  id={`campus-step-tab-${index}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="campus-step-panel"
+                  onClick={() => setActiveStep(index)}
+                  className={`group flex min-h-[92px] items-center gap-4 rounded-2xl border px-4 text-left transition-all duration-300 sm:px-5 ${
+                    isActive
+                      ? 'border-[#d4f64a]/50 bg-white/[.09]'
+                      : 'border-white/10 bg-white/[.025] hover:border-white/25 hover:bg-white/[.06]'
+                  }`}
+                >
+                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-[#171915] transition-transform duration-300 ${step.color} ${isActive ? 'rotate-[-6deg] scale-105' : 'group-hover:rotate-6'}`}>
+                    <step.icon size={21} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className={`block text-[10px] font-black uppercase tracking-[.16em] ${isActive ? 'text-[#d4f64a]' : 'text-white/40'}`}>Step {step.number}</span>
+                    <span className="mt-1 block text-base font-bold text-white sm:text-lg">{step.title}</span>
+                  </span>
+                  <ArrowRight size={17} className={`shrink-0 transition-all duration-300 ${isActive ? 'translate-x-0 text-[#d4f64a]' : '-translate-x-1 text-white/25 group-hover:translate-x-0 group-hover:text-white/70'}`} />
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            id="campus-step-panel"
+            role="tabpanel"
+            aria-labelledby={`campus-step-tab-${activeStep}`}
+            className="relative flex min-h-[330px] overflow-hidden rounded-[26px] border border-white/10 bg-[#22241f] p-6 sm:p-9"
+          >
+            <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/[.07]" />
+            <div className="pointer-events-none absolute -right-10 -top-14 h-52 w-52 rounded-full border border-white/[.07]" />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentStep.number}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="relative z-10 flex w-full flex-col justify-between gap-9"
+              >
+                <div className="flex items-start justify-between gap-5">
+                  <div>
+                    <p className="text-xs font-black uppercase tracking-[.17em] text-[#d4f64a]">Your campus story</p>
+                    <h3 className="display-serif mt-4 max-w-lg text-4xl leading-[.98] sm:text-5xl">{currentStep.title}.</h3>
+                    <p className="mt-4 max-w-lg text-sm leading-6 text-white/60">{currentStep.description}</p>
+                  </div>
+                  <motion.span
+                    key={currentStep.number}
+                    initial={prefersReducedMotion ? false : { rotate: -18, scale: 0.7 }}
+                    animate={{ rotate: 0, scale: 1 }}
+                    className={`hidden h-16 w-16 shrink-0 place-items-center rounded-[22px] text-[#171915] sm:grid ${currentStep.color}`}
+                  >
+                    <StepIcon size={27} />
+                  </motion.span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                  <span className="text-xs font-semibold text-white/45">{currentStep.detail}</span>
+                  <div className="flex items-center gap-2" aria-label={`Step ${activeStep + 1} of ${campusSteps.length}`}>
+                    {campusSteps.map((step, index) => (
+                      <button
+                        key={step.number}
+                        type="button"
+                        onClick={() => setActiveStep(index)}
+                        aria-label={`Show step ${index + 1}: ${step.title}`}
+                        aria-current={index === activeStep ? 'step' : undefined}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${index === activeStep ? 'w-8 bg-[#d4f64a]' : 'w-3 bg-white/20 hover:bg-white/45'}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="about" className="mx-auto max-w-[1380px] px-5 py-24 md:px-8">
-      <div className="grid gap-12 lg:grid-cols-2">
-        <p className="text-xs font-black uppercase tracking-[.18em] text-[#606258]">For students who do the work</p>
-        <div><h2 className="display-serif text-5xl leading-[.94] md:text-7xl">A clearer way to find your people and make meaningful work.</h2><div className="mt-10 flex flex-wrap gap-3"><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Campus network</span><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Projects & teams</span><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Opportunities</span><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Career evidence</span></div></div>
+    <section id="about" className="mx-auto max-w-[1380px] px-5 py-20 md:px-8 md:py-28">
+      <div className="grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, x: -22 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55 }}
+        >
+          <p className="text-xs font-black uppercase tracking-[.18em] text-[#2457ff]">02 — More than a feed</p>
+          <h2 className="display-serif mt-5 text-5xl leading-[.94] md:text-7xl">Campus is better when it connects.</h2>
+          <p className="mt-6 max-w-lg text-base leading-7 text-[#606258]">
+            Commune brings student communities, college projects, and real opportunities into one place—so a conversation can become a collaboration.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {['People who get it','Ideas worth building','Open doors'].map((item) => (
+              <span key={item} className="rounded-full border border-black/10 bg-white/50 px-4 py-2 text-xs font-bold">{item}</span>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65 }}
+          className="relative min-h-[370px] overflow-hidden rounded-[30px] bg-[#2457ff] p-5 text-white sm:min-h-[430px] sm:p-8"
+          role="img"
+          aria-label="Illustration of Commune connecting college communities, student projects, and opportunities"
+        >
+          <motion.div
+            aria-hidden="true"
+            animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+            transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+            className="absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20 sm:h-[340px] sm:w-[340px]"
+          />
+          <motion.div
+            aria-hidden="true"
+            animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+            transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
+            className="absolute left-1/2 top-1/2 h-[210px] w-[210px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/25 sm:h-[250px] sm:w-[250px]"
+          />
+          <div className="absolute inset-x-5 top-5 flex items-center justify-between text-[10px] font-black uppercase tracking-[.16em] text-white/70 sm:inset-x-8 sm:top-8">
+            <span>One campus, many possibilities</span>
+            <Sparkles size={16} className="text-[#d4f64a]" />
+          </div>
+
+          <motion.div
+            animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute left-1/2 top-1/2 z-10 grid h-[76px] w-[76px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#d4f64a] text-sm font-black text-[#171915] shadow-[0_12px_36px_rgba(0,0,0,.2)]"
+          >
+            C°
+          </motion.div>
+
+          {[
+            { label: 'College clubs', icon: GraduationCap, position: 'left-4 top-[27%] sm:left-8', color: 'bg-white text-[#171915]' },
+            { label: 'Project teams', icon: FolderKanban, position: 'right-4 top-[34%] sm:right-8', color: 'bg-[#d4f64a] text-[#171915]' },
+            { label: 'Student voices', icon: MessageCircle, position: 'bottom-[22%] left-[12%] sm:left-[17%]', color: 'bg-[#f3c9b3] text-[#171915]' },
+            { label: 'Opportunities', icon: BriefcaseBusiness, position: 'bottom-[19%] right-[8%] sm:right-[14%]', color: 'bg-white text-[#171915]' },
+            { label: 'Campus life', icon: BookOpen, position: 'left-1/2 top-[19%] -translate-x-1/2', color: 'bg-[#c6d3ff] text-[#171915]' },
+          ].map((node, index) => {
+            const NodeIcon = node.icon;
+            return (
+              <motion.div
+                key={node.label}
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.7 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                animate={prefersReducedMotion ? undefined : { y: [0, index % 2 ? 5 : -5, 0] }}
+                transition={{ duration: 3 + index * 0.45, delay: index * 0.08, repeat: prefersReducedMotion ? 0 : Infinity, ease: 'easeInOut' }}
+                className={`absolute ${node.position} z-10 flex items-center gap-2 rounded-full px-3 py-2 text-[10px] font-bold shadow-lg sm:px-4 sm:text-xs ${node.color}`}
+              >
+                <NodeIcon size={14} />
+                {node.label}
+              </motion.div>
+            );
+          })}
+          <div className="absolute inset-x-5 bottom-5 text-center text-[10px] font-semibold text-white/55 sm:bottom-7 sm:text-xs">
+            Find a connection. Follow where it leads.
+          </div>
+        </motion.div>
       </div>
     </section>
   </main>;
