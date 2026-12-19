@@ -12,6 +12,7 @@
     "seed:qa": "MONGODB_TEST_URI=mongodb://127.0.0.1:27017/commune_qa npm run qa:seed",
     "start:qa:http": "DOTENV_CONFIG_PATH=.env.qa node -r dotenv/config index.js",
     "start:qa": "DOTENV_CONFIG_PATH=.env.qa node -r dotenv/config index.js",
+    "build": "npm ci --prefix ../Frontend && npm run build --prefix ../Frontend",
     "start": "node index.js",
     "db:init": "node scripts/initializeCommuneDatabase.js"
   },

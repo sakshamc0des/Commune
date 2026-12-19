@@ -11,7 +11,14 @@ The backend reads certificates from `Backend/server.key` and `Backend/server.cer
 
 ## Production preparation
 
-On Render, configure `MONGODB_URI` and a `JWT_SECRET` of at least 32 characters. Render terminates public HTTPS at its edge, so the backend listens over HTTP internally and does not need `server.key` or `server.cert`. Render sets `RENDER=true`; `NODE_ENV=production` also selects this mode.
+For a Render web service with **Root Directory** set to `Backend`, set:
+
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm start`
+
+The backend build script installs the frontend from its lockfile and creates `Frontend/dist`, which the Express server serves. Running only `npm install` does not build the frontend.
+
+Configure `MONGODB_URI` with the intended production database and a `JWT_SECRET` of at least 32 characters. If a database credential has been exposed, rotate it in MongoDB Atlas and update the Render environment variable; do not reuse the exposed credential. Render terminates public HTTPS at its edge, so the backend listens over HTTP internally and does not need `server.key` or `server.cert`. Render sets `RENDER=true`; `NODE_ENV=production` also selects this mode.
 
 For deployments outside Render that do not set `NODE_ENV=production`, the backend uses HTTPS and requires `Backend/server.key` and `Backend/server.cert`. Build the frontend with `npm run build`. Do not commit secrets or reuse the development JWT fallback. Configure environment-specific CORS and Cloudinary credentials.
 
