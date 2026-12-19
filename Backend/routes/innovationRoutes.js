@@ -1,0 +1,11 @@
+import express from 'express';
+import { authenticateUser, authorizeRoles } from '../middleware/authMiddleware.js';
+import { listChallenges, createChallenge, submitChallenge, listOpportunities, createOpportunity, applyOpportunity } from '../controllers/innovationController.js';
+const router = express.Router();
+router.get('/challenges', listChallenges);
+router.post('/challenges', authenticateUser, authorizeRoles('institution','admin','mentor'), createChallenge);
+router.post('/challenges/:id/submissions', authenticateUser, submitChallenge);
+router.get('/opportunities', listOpportunities);
+router.post('/opportunities', authenticateUser, authorizeRoles('recruiter','institution','admin','mentor'), createOpportunity);
+router.post('/opportunities/:id/apply', authenticateUser, applyOpportunity);
+export default router;

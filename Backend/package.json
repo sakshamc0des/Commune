@@ -1,0 +1,25 @@
+{
+  "name": "commune",
+  "version": "1.0.0",
+  "description": "mern project",
+  "license": "ISC",
+  "author": "SakshamRaghuvanshi",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "qa:seed": "NODE_ENV=test node scripts/seedSyntheticQa.js",
+    "seed:qa": "MONGODB_TEST_URI=mongodb://127.0.0.1:27017/commune_qa npm run qa:seed",
+    "start:qa:http": "DOTENV_CONFIG_PATH=.env.qa node -r dotenv/config index.js",
+    "start:qa": "DOTENV_CONFIG_PATH=.env.qa node -r dotenv/config index.js",
+    "start": "node index.js",
+    "db:init": "node scripts/initializeCommuneDatabase.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^8.2.0",
+    "express": "^4.17.1",
+    "mongoose": "^5.10.9"
+  }
+}

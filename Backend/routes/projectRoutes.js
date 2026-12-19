@@ -1,0 +1,13 @@
+import express from 'express';
+import { authenticateUser } from '../middleware/authMiddleware.js';
+import { createProject, listProjects, getProject, updateProject, addTask, updateTask, recommendTeam } from '../controllers/projectController.js';
+const router = express.Router();
+router.use(authenticateUser);
+router.post('/', createProject);
+router.get('/', listProjects);
+router.get('/:id', getProject);
+router.put('/:id', updateProject);
+router.post('/:id/tasks', addTask);
+router.put('/:id/tasks/:taskId', updateTask);
+router.get('/:id/team-recommendations', recommendTeam);
+export default router;

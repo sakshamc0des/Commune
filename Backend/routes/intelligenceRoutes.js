@@ -1,0 +1,12 @@
+import express from 'express';
+import { authenticateUser } from '../middleware/authMiddleware.js';
+import { studentIntelligenceProfile, updateSkillEvidence, projectMentor, githubProofSummary, recruiterTalentSearch, institutionAnalytics } from '../controllers/intelligenceController.js';
+const router = express.Router();
+router.use(authenticateUser);
+router.get('/profile', studentIntelligenceProfile);
+router.put('/profile/skills', updateSkillEvidence);
+router.post('/project-mentor', projectMentor);
+router.get('/github', githubProofSummary);
+router.get('/recruiter/talent', recruiterTalentSearch);
+router.get('/institution/analytics', institutionAnalytics);
+export default router;

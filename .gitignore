@@ -1,0 +1,34 @@
+# Dependencies and generated output
+node_modules/
+**/node_modules/
+Frontend/dist/
+Backend/dist/
+coverage/
+.vite/
+**/.vite/
+temp-vite-project/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+*.key
+*.pem
+*.p12
+*.pfx
+Backend/server.cert
+
+# Local tooling and operating-system files
+.DS_Store
+**/.DS_Store
+*.log
+npm-debug.log*
+
+# Local debugging helpers may contain account identifiers or tokens
+Backend/checkUser.js
+Backend/decodeToken.js

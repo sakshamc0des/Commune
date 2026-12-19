@@ -1,0 +1,39 @@
+h1 {
+  font-size: 2.5rem; /* Example size for h1 */
+  font-weight: bold;
+  color: #1995AD; /* Original color */
+}
+
+h2 {
+  font-size: 2rem; /* Example size for h2 */
+  font-weight: semi-bold;
+  color: #1995AD; /* Original color */
+}
+
+h3 {
+  font-size: 1.5rem; /* Example size for h3 */
+  font-weight: normal;
+  color: #1995AD; /* Original color */
+}
+
+p {
+  font-size: 1rem; /* Example size for paragraphs */
+  line-height: 1.5;
+  color: #333; /* Original color */
+}
+
+article {
+  margin: 1.5rem 0; /* Example margin for articles */
+}
+
+blockquote {
+  font-style: italic; /* Example style for blockquotes */
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid #A1D6E2; /* Original border color */
+}
+
+figcaption {
+  font-size: 0.875rem; /* Example size for figcaption */
+  color: #666; /* Original color for figcaption */
+}
