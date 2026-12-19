@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowRight, Sparkles, Users, BriefcaseBusiness, Boxes } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Sparkles, Users, BriefcaseBusiness, Building2, FolderKanban, Network } from 'lucide-react';
 import { useAuth } from '../context/AuthProvider';
 
 export default function Banner() {
@@ -34,20 +34,48 @@ export default function Banner() {
       </div>
 
       <div className="reveal-delay mt-16 grid gap-3 md:grid-cols-[1.15fr_.85fr]">
-        <div className="relative min-h-[270px] overflow-hidden rounded-[28px] bg-[#2457ff] p-6 text-white md:p-8">
+        <div className="relative min-h-[340px] overflow-hidden rounded-[28px] bg-[#2457ff] p-6 text-white md:p-8">
           <div className="absolute -right-10 -top-16 h-64 w-64 rounded-full border-[44px] border-white/10" />
-          <div className="relative flex h-full flex-col justify-between">
-            <div className="flex items-center justify-between"><span className="text-xs font-black uppercase tracking-[.18em]">Live collaboration</span><Users size={22}/></div>
-            <div className="mt-20">
-              <p className="display-serif max-w-md text-4xl leading-[.95] md:text-5xl">Your next project is already in motion.</p>
-              <div className="mt-6 flex -space-x-2">{['https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=96&q=80','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&q=80','https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=96&q=80'].map((src,i)=><img key={src} src={src} alt={`Community member ${i+1}`} className="h-10 w-10 rounded-full border-2 border-[#2457ff] object-cover" style={{zIndex:3-i}}/>)}</div>
+          <div className="relative flex h-full flex-col">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-black uppercase tracking-[.18em]">The campus, connected</span>
+              <Network size={22} aria-hidden="true" />
+            </div>
+            <div className="mt-6 grid flex-1 items-center gap-4 md:grid-cols-[.9fr_1.1fr]">
+              <div>
+                <p className="display-serif max-w-sm text-4xl leading-[.95] md:text-[2.8rem]">Your next idea has a whole campus behind it.</p>
+                <p className="mt-4 max-w-xs text-sm leading-6 text-white/75">Meet people, find a team, and discover where to take your work next.</p>
+              </div>
+              <div className="relative mx-auto h-[220px] w-full max-w-[290px]" role="img" aria-label="A campus network connecting students, colleges, projects, and opportunities">
+                <svg className="absolute inset-0 h-full w-full" viewBox="0 0 290 220" fill="none" aria-hidden="true">
+                  <path d="M145 110 145 32M145 110 47 110M145 110 243 110M145 110 145 188" stroke="white" strokeOpacity=".45" strokeWidth="1.5" strokeDasharray="4 5" />
+                  <circle cx="145" cy="110" r="77" stroke="white" strokeOpacity=".17" />
+                </svg>
+                <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#d4f64a] text-xs font-black text-[#171915] shadow-lg">C°</span>
+                <div className="absolute left-1/2 top-0 flex -translate-x-1/2 flex-col items-center gap-1.5">
+                  <span className="grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-white/15 backdrop-blur"><Users size={18}/></span>
+                  <span className="rounded-full bg-[#1744d7] px-2.5 py-1 text-[10px] font-bold">People</span>
+                </div>
+                <div className="absolute left-0 top-1/2 flex -translate-y-1/2 flex-col items-center gap-1.5">
+                  <span className="grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-white/15 backdrop-blur"><Building2 size={18}/></span>
+                  <span className="rounded-full bg-[#1744d7] px-2.5 py-1 text-[10px] font-bold">Campus</span>
+                </div>
+                <div className="absolute right-0 top-1/2 flex -translate-y-1/2 flex-col items-center gap-1.5">
+                  <span className="grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-white/15 backdrop-blur"><BriefcaseBusiness size={18}/></span>
+                  <span className="rounded-full bg-[#1744d7] px-2.5 py-1 text-[10px] font-bold">Open doors</span>
+                </div>
+                <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5">
+                  <span className="grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-white/15 backdrop-blur"><FolderKanban size={18}/></span>
+                  <span className="rounded-full bg-[#1744d7] px-2.5 py-1 text-[10px] font-bold">Projects</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="drift flex min-h-[270px] flex-col justify-between rounded-[28px] bg-[#d4f64a] p-6"><Sparkles size={24}/><p className="display-serif text-3xl leading-none">Smart<br/>matches</p></div>
-          <div className="flex min-h-[270px] flex-col justify-between rounded-[28px] border border-black/10 bg-[#ebe6da] p-6"><Boxes size={24}/><p className="text-sm font-bold leading-relaxed">Projects<br/>People<br/>Proof</p></div>
+          <div className="drift flex min-h-[270px] flex-col justify-between rounded-[28px] bg-[#d4f64a] p-6"><Sparkles size={24}/><div><p className="display-serif text-3xl leading-none">Find your<br/>people.</p><p className="mt-4 text-xs font-semibold leading-5 text-[#414735]">Skills and shared interests bring the right team together.</p></div></div>
+          <div className="flex min-h-[270px] flex-col justify-between rounded-[28px] border border-black/10 bg-[#ebe6da] p-6"><BriefcaseBusiness size={24}/><div><p className="display-serif text-3xl leading-none">More doors<br/>open here.</p><p className="mt-4 text-xs font-semibold leading-5 text-[#606258]">Campus events, challenges, internships, and opportunities.</p></div></div>
         </div>
       </div>
     </section>
@@ -64,7 +92,7 @@ export default function Banner() {
     <section id="about" className="mx-auto max-w-[1380px] px-5 py-24 md:px-8">
       <div className="grid gap-12 lg:grid-cols-2">
         <p className="text-xs font-black uppercase tracking-[.18em] text-[#606258]">For students who do the work</p>
-        <div><h2 className="display-serif text-5xl leading-[.94] md:text-7xl">A clearer way to find your people and make meaningful work.</h2><div className="mt-10 flex flex-wrap gap-3"><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Projects</span><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Communities</span><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Career evidence</span></div></div>
+        <div><h2 className="display-serif text-5xl leading-[.94] md:text-7xl">A clearer way to find your people and make meaningful work.</h2><div className="mt-10 flex flex-wrap gap-3"><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Campus network</span><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Projects & teams</span><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Opportunities</span><span className="rounded-full border border-black/10 px-4 py-2 text-sm">Career evidence</span></div></div>
       </div>
     </section>
   </main>;
